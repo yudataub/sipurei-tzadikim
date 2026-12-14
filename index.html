@@ -879,6 +879,13 @@ memOverlay.addEventListener('click', (e) => {
 });
 
 buildHome();
+// direct link to one story: .../sipurei-tzadikim/#arod
+function openFromHash(){
+  const k = decodeURIComponent(location.hash.slice(1));
+  if(k && STORIES[k]) openStory(k);
+}
+openFromHash();
+window.addEventListener('hashchange', openFromHash);
 </script>
 </body>
 </html>
